@@ -404,7 +404,7 @@
       <!-- 2. CONTENT CALENDAR (2/3) & DISTRIBUSI STATUS DEADLINE DONUT (1/3) -->
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-        <!--  KIRI (2/3): COMPACT CONTENT CALENDAR -->
+        <!-- KOLOM KIRI (2/3): COMPACT CONTENT CALENDAR -->
         <div class="lg:col-span-2 apple-card overflow-hidden flex flex-col" id="contentCalendarSection">
           <!-- Header & Kontrol Filter -->
           <div class="p-4 sm:p-5 border-b border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -479,9 +479,9 @@
             </div>
           </div>
         </div>
-        
-        <!-- KOLOM KANAN (1/3): DIAGRAM DONAT DISTRIBUSI STATUS DEADLINE (FIXED HEIGHT & STICKY) -->
-        <div class="apple-card p-5 lg:sticky lg:top-20 lg:self-start">
+
+        <!-- KOLOM KANAN (1/3): DIAGRAM DONAT DISTRIBUSI STATUS DEADLINE -->
+        <div class="apple-card p-5 flex flex-col justify-between">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold text-apple-ink tracking-tight">Status Deadline Konten</h2>
@@ -494,7 +494,7 @@
 
           <div id="statusDonutChart" class="flex-1 flex items-center justify-center min-h-[235px] my-2"></div>
 
-          <!-- Legend Interaktif 4 Status Deadline -->
+          <!-- Legend Interaktif 5 Status Deadline -->
           <div id="statusDonutLegend" class="space-y-1.5 pt-3 border-t border-black/[0.06] tabular-nums"></div>
         </div>
 
@@ -1080,10 +1080,11 @@
     let selectedCalendarStatusFilter = 'ALL';
 
     const STATUS_META_CONFIG = [
-      { key: 'safe',     label: 'Aman / Tayang',      color: '#34C759', badgeBg: 'bg-[#34C759]/12 text-[#1D8338]' },
-      { key: 'ontrack',  label: 'On-Track',           color: '#0071E3', badgeBg: 'bg-[#0071E3]/10 text-[#0071E3]' },
-      { key: 'due_soon', label: 'Deadline H-0 / H-1', color: '#FF9500', badgeBg: 'bg-[#FF9500]/15 text-[#B25000]' },
-      { key: 'overdue',  label: 'Lewat Deadline',     color: '#FF3B30', badgeBg: 'bg-[#FF3B30]/12 text-[#D70015]' }
+      { key: 'safe',       label: 'Aman / Tayang',      color: '#34C759', badgeBg: 'bg-[#34C759]/12 text-[#1D8338]' },
+      { key: 'brief_done', label: 'Brief Selesai',      color: '#5856D6', badgeBg: 'bg-[#5856D6]/12 text-[#5856D6]' },
+      { key: 'ontrack',    label: 'On-Track',           color: '#0071E3', badgeBg: 'bg-[#0071E3]/10 text-[#0071E3]' },
+      { key: 'due_soon',   label: 'Deadline H-0 / H-1', color: '#FF9500', badgeBg: 'bg-[#FF9500]/15 text-[#B25000]' },
+      { key: 'overdue',    label: 'Lewat Deadline',     color: '#FF3B30', badgeBg: 'bg-[#FF3B30]/12 text-[#D70015]' }
     ];
 
     function getCurrentMonthString() {
@@ -1192,6 +1193,15 @@
           dotClass: 'bg-[#FF9500]'
         };
       }
+      if (st.includes('brief selesai')) {
+        return {
+          key: 'brief_done',
+          cardBg: 'bg-[#5856D6]/[0.09] border-[#5856D6]/35',
+          highlightRing: 'ring-2 ring-[#5856D6]',
+          statusTextClass: 'text-[#5856D6]',
+          dotClass: 'bg-[#5856D6]'
+        };
+      }
       return {
         key: 'ontrack',
         cardBg: 'bg-[#0071E3]/[0.08] border-[#0071E3]/25',
@@ -1287,7 +1297,7 @@
         statusDonutChartInstance.render();
       }
 
-      // Render 4 baris Legend Interaktif di bawah Donat
+      // Render 5 baris Legend Interaktif di bawah Donat
       if (legendEl) {
         legendEl.innerHTML = STATUS_META_CONFIG.map(st => {
           const val = counts[st.key] || 0;
@@ -1336,7 +1346,7 @@
         return true;
       });
 
-      const counts = { safe: 0, ontrack: 0, due_soon: 0, overdue: 0 };
+      const counts = { safe: 0, brief_done: 0, ontrack: 0, due_soon: 0, overdue: 0 };
       const itemsByDate = {};
 
       filteredItems.forEach(item => {
