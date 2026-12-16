@@ -401,8 +401,8 @@
 
       </section>
 
-      <!-- 2. CONTENT CALENDAR (2/3) & DISTRIBUSI STATUS DEADLINE DONUT (1/3) -->
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- 2. CONTENT CALENDAR (2/3) & DISTRIBUSI STATUS DEADLINE DONUT FLOATING STICKY (1/3) -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
 
         <!-- KOLOM KIRI (2/3): COMPACT CONTENT CALENDAR -->
         <div class="lg:col-span-2 apple-card overflow-hidden flex flex-col" id="contentCalendarSection">
@@ -480,22 +480,22 @@
           </div>
         </div>
 
-        <!-- KOLOM KANAN (1/3): DIAGRAM DONAT DISTRIBUSI STATUS DEADLINE -->
-        <div class="apple-card p-5 flex flex-col justify-between">
+        <!-- KOLOM KANAN (1/3): DIAGRAM DONAT FLOATING STICKY & RINGKAS -->
+        <div class="apple-card p-4 sm:p-5 flex flex-col lg:sticky lg:top-20 self-start shadow-md">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold text-apple-ink tracking-tight">Status Deadline Konten</h2>
-              <p class="text-xs text-apple-secondary mt-0.5">Klik status untuk soroti jadwal di kalender</p>
+              <p class="text-[11px] text-apple-secondary mt-0.5">Klik status untuk soroti jadwal di kalender</p>
             </div>
             <button type="button" id="resetCalStatusBtn" onclick="toggleCalendarStatusFilter('ALL')" class="hidden px-2.5 py-1 rounded-[8px] bg-apple-fill hover:bg-apple-border text-apple-ink text-[11px] font-semibold transition">
               Reset
             </button>
           </div>
 
-          <div id="statusDonutChart" class="flex-1 flex items-center justify-center min-h-[235px] my-2"></div>
+          <div id="statusDonutChart" class="flex items-center justify-center min-h-[195px] my-1"></div>
 
-          <!-- Legend Interaktif 5 Status Deadline -->
-          <div id="statusDonutLegend" class="space-y-1.5 pt-3 border-t border-black/[0.06] tabular-nums"></div>
+          <!-- Legend Interaktif 5 Status Deadline (Compact) -->
+          <div id="statusDonutLegend" class="space-y-1 pt-2.5 border-t border-black/[0.06] tabular-nums"></div>
         </div>
 
       </section>
@@ -1233,7 +1233,7 @@
       }
 
       if (totalItems === 0) {
-        chartEl.innerHTML = `<p class="text-xs text-apple-secondary text-center py-10">Belum ada jadwal konten pada bulan ini.</p>`;
+        chartEl.innerHTML = `<p class="text-xs text-apple-secondary text-center py-8">Belum ada jadwal konten pada bulan ini.</p>`;
       } else {
         chartEl.innerHTML = '';
         const seriesData = STATUS_META_CONFIG.map(s => counts[s.key] || 0);
@@ -1245,7 +1245,7 @@
           labels: labelsData,
           chart: {
             type: 'donut',
-            height: 235,
+            height: 195,
             background: 'transparent',
             fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif',
             events: {
@@ -1269,12 +1269,12 @@
                 size: '74%',
                 labels: {
                   show: true,
-                  name: { fontSize: '11px', color: '#86868B' },
-                  value: { fontSize: '20px', fontWeight: 600, color: '#1D1D1F' },
+                  name: { fontSize: '10px', color: '#86868B' },
+                  value: { fontSize: '18px', fontWeight: 600, color: '#1D1D1F' },
                   total: {
                     show: true,
                     label: 'Total Konten',
-                    fontSize: '11px',
+                    fontSize: '10px',
                     color: '#86868B',
                     formatter: () => totalItems.toLocaleString('id-ID')
                   }
@@ -1308,7 +1308,7 @@
           return `
             <button type="button"
               onclick="toggleCalendarStatusFilter('${st.key}')"
-              class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[9px] text-xs transition ${
+              class="w-full flex items-center justify-between px-2.5 py-1 rounded-[9px] text-xs transition ${
                 isSelected
                   ? 'bg-apple-fill ring-1 ring-apple-ink/20 font-semibold'
                   : (isDimmed ? 'opacity-45 hover:opacity-80' : 'hover:bg-[#FAFAFC]')
